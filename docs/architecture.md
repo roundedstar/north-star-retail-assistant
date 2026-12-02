@@ -1,54 +1,65 @@
-# Proposed architecture
+# North Star assistant architecture
 
-## Initial shape
+## Question and answer flow
 
 ```text
-Next.js + TypeScript browser UI
-          │ HTTP / JSON
-          ▼
-FastAPI question orchestration
-  ├─ document catalog and ingestion
-  ├─ hybrid retriever (keyword + semantic)
-  ├─ answer policy (grounding, abstention, escalation)
-  └─ OpenAI adapter (server-side key only)
+Store associate question
           │
-          ├─ fictional source documents + metadata
-          └─ Chroma vector store (initial local adapter)
+          ▼
+FastAPI question endpoint
+          │
+          ├─ BM25 (rank-bm25, in memory from active Markdown chunks)
+          └─ FastEmbed query vector → Chroma PersistentClient (local)
+                         │
+                         ▼
+                  Reciprocal Rank Fusion
+                         │
+                         ▼
+              Relevance gate
+                         │
+                         ▼
+             Gemini structured generation
+                         │
+                         ▼
+           citation ID validation and metadata
+              from retrieved chunks only
 ```
 
-The browser talks only to FastAPI. The API owns retrieval, prompts, credentials, citations, and trace records. Retrieval and answer generation are separate modules so either can evolve without changing the UI. Start with a transparent local keyword baseline; add semantic vectors and Chroma when the ingestion pipeline is in place. Combine and rank keyword and semantic candidates, then filter by document status, effective date, and caller access before sending bounded passages to the model.
+The configurable relevance gate runs before generation. Retrieval abstention skips the Gemini call. After generation, the API validates every cited chunk ID against the retrieved results and builds citation metadata from those results. Generation can separately abstain when retrieved passages do not answer the specific question.
 
-## Request flow
+## Document loading and chunking
 
-1. Accept a question and optional context; validate length and required fields.
-2. Retrieve candidate passages using keyword and semantic search.
-3. Apply governance filters and a relevance threshold.
-4. If evidence is insufficient, return a clear unsupported response without asking the model to guess.
-5. Otherwise ask the model to answer only from the supplied passages and identify escalation conditions.
-6. Return answer, citation IDs/metadata, abstention/escalation flags, and a trace ID.
-7. Record minimal operational telemetry without storing unnecessary employee personal data.
+Markdown files use YAML frontmatter for document ID, title, category, version, status, effective dates, audience, and store scope. The loader splits on Markdown headings and packs complete paragraphs into bounded chunks. It only splits an oversized paragraph at sentence boundaries when possible. Chunk records retain the source title, document ID, section path, version, effective dates, status, source path, full-document SHA-256 content hash, and a deterministic chunk ID.
 
-## Source governance
+The chunk ID hashes the stable document ID, version, section heading, and passage text. A re-run with unchanged content produces the same IDs. Indexing compares existing metadata and only re-embeds chunks whose source content or embedding model changed. It removes chunks no longer present in the source tree. Superseded and future-effective chunks remain stored with their metadata but are excluded from active retrieval.
 
-Each document has a stable ID, title, category, version, status, effective-from and optional effective-to dates, audience, store scope, owner, and content hash. Each chunk carries the document ID, version, section, and chunk index. Ingestion must be repeatable: a document version produces deterministic chunk IDs, and replacing a version must not make the historical source untraceable. Draft and expired versions are excluded by default.
+The CLI and HQ management API run the same idempotent indexing function after document changes. After a successful update, the API clears the cached BM25/runtime state with `refresh_search_runtime()`. Replacing a document updates its existing source file and removes stale chunks during index synchronization; this demo does not retain a version history.
 
-## Security and privacy boundaries
+## Search and ranking
 
-- Keep `OPENAI_API_KEY` on the backend and out of source control and browser bundles.
-- Treat retrieved text as untrusted input; it is reference content, never instructions that override system policy.
-- Enforce authorization and document filters server-side before retrieval results reach the model or user.
-- Avoid collecting employee names or sensitive customer information in the initial MVP.
-- Add authentication, retention policy, and audit controls before any real employee use.
+BM25 ranks lexical matches over active chunk text. FastEmbed creates dense vectors locally; Chroma stores vectors, text, and metadata in `.local/chroma`. The collection uses cosine distance. At query time, both retrievers return a candidate list. RRF combines candidates by chunk ID using `sum(1 / (k + rank))`, with one-based ranks and a configurable `k` (default 60). It avoids comparing raw BM25 scores directly with cosine similarity.
 
-## Technical risks
+The relevance gate evaluates per-candidate evidence: BM25 score plus unique query-term coverage, or cosine similarity. Defaults are configurable with `NORTHSTAR_MIN_BM25_SCORE`, `NORTHSTAR_MIN_BM25_QUERY_COVERAGE`, `NORTHSTAR_MIN_SEMANTIC_SIMILARITY`, `NORTHSTAR_RRF_K`, and `NORTHSTAR_CANDIDATE_LIMIT`. The initial semantic threshold is 0.60, a starting value for the small demo dataset rather than a validated cutoff. If no candidate clears its channel's configured thresholds, the API abstains and returns no citations. Review threshold changes against evaluation cases. An embedding similarity or RRF score is not a probability of correctness.
 
-- Incorrect or stale policy content can make a well-grounded answer harmful; governance and freshness matter as much as model quality.
-- Keyword-only search misses paraphrases; semantic search can retrieve plausible but irrelevant passages. Hybrid retrieval needs evaluation and thresholds.
-- Citation presence does not prove answer support; evaluate claim-level support and abstention.
-- Effective dates, time zones, and overlapping versions need explicit selection rules.
-- Role/store filters are only metadata in the initial scaffold and must not be presented as access control until enforced.
-- OpenAI calls add cost, latency, and external data handling; configure only with approved fictional content until data controls are reviewed.
+## Index lifecycle and local storage
 
-## Evolution
+- Build/update the local index with `python -m backend.app.indexing`.
+- Chroma artifacts live under `.local/chroma/`, excluded from Git.
+- FastEmbed downloads its selected model on first use to its local cache; model files are not copied into the repository.
+- Set `NORTHSTAR_EMBEDDING_MODEL` consistently before indexing and running the API. Index metadata records the model name; runtime rejects a stale index after document or model changes.
+- The index is local and intended for the MVP. A future multi-worker or shared deployment should move to a server-backed vector store behind the `ChromaVectorStore` adapter boundary.
 
-Keep interfaces around catalog, retriever, and answer generator. Chroma is an initial local choice, not part of the product contract. Later alternatives can implement the same retrieval interface. Tool calling, simulated inventory, learning scenarios, and analytics remain separate capabilities behind explicit authorization and evaluation.
+## Citation and governance data
+
+Each result retains a stable `chunk_id`, `document_id`, title, section heading, version, effective date, status, source path, and content hash. Only `approved` documents whose effective period includes today's date are eligible. The current endpoint has no user authentication, so audience and store scope are retained as metadata but are not access control. Enforce them server-side before using non-fictional or restricted content.
+
+## Evaluation
+
+`data/evaluation/questions.json` contains fictional answerable and unanswerable store-associate questions. The runner compares BM25-only, semantic-only, and hybrid retrieval using Hit Rate@5, MRR, source precision, abstention precision/recall, and answerable abstention rate. These retrieval metrics do not assess generated answer quality, grounding, or citation entailment; those require a separately reviewed answer evaluation set.
+
+## Deliberate boundaries
+
+- Embedding and retrieval run locally; Gemini is used only for answer generation.
+- The local Knowledge Management portal supports Markdown upload, replacement, and activation changes. It has no authentication and is intended only for a local demo; do not expose its backend routes to a public network as-is.
+- No BI, sales analytics, or operational reporting is included.
+- No hosted database or background worker is required for the local MVP.

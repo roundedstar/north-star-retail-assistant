@@ -1,11 +1,10 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { ApiHttpError, fetchApi } from "../lib/api";
 
 type Citation = { title: string; version: string; effective_from: string; section: string };
 type Message = { role: "user" | "assistant"; text: string; citations?: Citation[]; abstained?: boolean };
-
-const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
 export default function Home() {
   const [messages, setMessages] = useState<Message[]>([]);
@@ -20,15 +19,17 @@ export default function Home() {
     setQuestion("");
     setLoading(true);
     try {
-      const response = await fetch(`${API}/api/ask`, {
+      const response = await fetchApi("/api/ask", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ question: value }),
       });
-      if (!response.ok) throw new Error("The assistant service returned an error.");
       const result = await response.json();
       setMessages((old) => [...old, { role: "assistant", text: result.answer, citations: result.citations, abstained: result.abstained }]);
-    } catch {
-      setMessages((old) => [...old, { role: "assistant", text: "I can’t reach the assistant service right now. Check that the local API is running." }]);
+    } catch (error) {
+      const message = error instanceof ApiHttpError
+        ? `The assistant service returned HTTP ${error.status}: ${error.message}`
+        : "I can’t reach the assistant service right now. Check that the local API is running.";
+      setMessages((old) => [...old, { role: "assistant", text: message }]);
     } finally { setLoading(false); }
   }
 

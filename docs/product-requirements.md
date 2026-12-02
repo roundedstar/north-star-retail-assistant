@@ -16,7 +16,7 @@ Help Northstar Apparel store employees locate approved operating guidance, under
 2. Six fictional SOP/policy documents: returns and exchanges, damaged stock, inventory discrepancy, stock transfer, opening/closing, and complaint escalation.
 3. Document ingestion with category, version, effective date, status, and audience metadata.
 4. Hybrid retrieval (keyword plus semantic), relevance filtering, and cited answers.
-5. Grounded OpenAI answer generation with a no-support fallback and escalation guidance when documents require it.
+5. Grounded Gemini answer generation with a no-support fallback and escalation guidance when documents require it.
 6. A small structured evaluation set covering answerability, expected sources, and escalation.
 
 ## Out of scope for the first usable assistant
@@ -29,7 +29,7 @@ Measure retrieval relevance and expected-source recall, citation correctness, an
 
 ## Product rules
 
-- Use fictional source material only; never add real PVH data or confidential business information.
+- Use fictional source material only; never add real company data or confidential business information.
 - Show source title, version, and effective date with every supported response.
 - Prefer current, effective documents; do not silently treat drafts or superseded versions as authoritative.
 - Do not invent a rule, exception, approval, refund method, or inventory action.
