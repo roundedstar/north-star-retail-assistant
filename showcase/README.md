@@ -14,16 +14,14 @@ Then open <http://localhost:8080>. No build step or runtime dependencies are nee
 
 To run the assistant itself, follow the setup and local-run instructions in the [project README](https://github.com/roundedstar/north-star-retail-assistant/blob/main/README.md). The assistant is not hosted by this showcase.
 
-## Product screenshots to capture
+## Product screenshots
 
-The repository does not currently contain screenshots of the running product. The showcase marks both spaces as **Product screenshot needed** rather than drawing a mock interface or presenting the concept illustration as the app.
+The showcase uses the supplied screenshots of the running local demo:
 
-Please capture these two views from the running local demo, using fictional content only:
+- `images/associate-qa.png` shows an associate asking about damaged stock, the generated answer, and its source citations.
+- `images/knowledge-management.png` shows the document library, upload controls, version/effective-date/status metadata, indexing status, and replace/activate controls.
 
-1. `showcase/images/associate-answer.png` — the associate chat showing a question, the generated answer, and its expanded source citation with title, section, version, and effective date.
-2. `showcase/images/knowledge-library.png` — the Knowledge Management library showing document upload, a document's version/effective date/status metadata, and replace plus activate/deactivate controls.
-
-Once genuine screenshots are available, replace the corresponding placeholder in `index.html` with an `<img>` using descriptive alternative text. Do not include credentials, real company documents, or personal/customer information in the captures.
+Both screenshots show fictional demo material. The images open at full size when selected; descriptive alt text is included for assistive technology. Do not add credentials, real company documents, or personal/customer information to future captures.
 
 ## Deploy to GitHub Pages
 
