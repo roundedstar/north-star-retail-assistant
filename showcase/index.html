@@ -23,10 +23,10 @@
     <main id="main">
       <section class="hero section-wrap" id="top" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-line"></span> Independent product case study <span class="eyebrow-year">2026</span></p>
+          <p class="eyebrow"><span class="eyebrow-line"></span> Independent product case study · Yilin Lu <span class="eyebrow-year">2026</span></p>
           <h1 id="hero-title">Good guidance,<br><em>within reach.</em></h1>
           <p class="hero-intro">Northstar explores how AI can help retail teams understand operational guidance in the moment they need it.</p>
-          <p class="hero-note">Product thinking, retrieval experiments, and a working local demo—built around a simple idea: useful answers need evidence.</p>
+          <p class="hero-note">An industry-informed product concept, retrieval experiments, and a working demo—built around a simple idea: useful answers need evidence.</p>
           <div class="hero-actions">
             <a class="button button-dark" href="https://github.com/roundedstar/north-star-retail-assistant" target="_blank" rel="noreferrer">Explore the repository <span aria-hidden="true">↗</span></a>
             <a class="text-link" href="https://github.com/roundedstar/north-star-retail-assistant/blob/main/showcase/README.md#preview-locally">Run the demo locally <span aria-hidden="true">↗</span></a>
@@ -43,7 +43,7 @@
       </section>
 
       <section class="intro-band" aria-label="Product thesis">
-        <div class="section-wrap intro-grid"><span class="section-index">01 — THE OPPORTUNITY</span><p>Retail operations run on details. This project explores how an associate can move from a question to <em>current, relevant guidance—with answers grounded in approved operational documents.</em></p><span class="fiction-tag">FICTIONALISED DEMO CONTENT</span></div>
+        <div class="section-wrap intro-grid"><span class="section-index">01 — THE OPPORTUNITY</span><p>Retail operations run on details. This project explores how an associate can move from a question to <em>current, relevant guidance—with answers grounded in approved operational documents.</em></p><span class="fiction-tag">INDUSTRY-INFORMED CONCEPT</span></div>
       </section>
 
       <section class="content-section section-wrap" id="problem" aria-labelledby="problem-title">
@@ -60,7 +60,7 @@
           <article><span>04 · IMPACT</span><div class="story-symbol" aria-hidden="true">↗</div><h3>Help comes too late</h3><p>The customer works it out without timely assistance.</p></article>
         </div>
         <div class="signal-row" aria-label="Operational implications to explore"><article><span>01</span><h3>Training is hard to keep consistent</h3><p>Frontline turnover and changing guidance can make it harder for every associate to know where to look.</p></article><article><span>02</span><h3>Procedures carry conditions</h3><p>Busy teams must apply detailed steps while serving customers and keeping operations moving.</p></article><article><span>03</span><h3>Small choices travel downstream</h3><p>Unclear inventory steps, for example, can contribute to a mismatch between physical stock and system records.</p></article></div>
-        <p class="source-note">This is an observed motivation, not formal user research or a quantified industry finding. Northstar’s demo company, policies, documents, and examples are fictionalised.</p>
+        <p class="source-note">This is an observed motivation, not formal user research or a quantified industry finding. The demo company, policies, documents, and examples are illustrative, developed from industry insights.</p>
       </section>
 
       <section class="dark-section" id="product" aria-labelledby="product-title">
@@ -76,10 +76,9 @@
             <div><span>05</span><strong>Employee decides</strong><small>Person remains responsible</small></div>
           </div>
           <div class="maturity-grid">
-            <article><span class="maturity-label">IMPLEMENTED IN THE LOCAL DEMO</span><ul><li>Retrieve relevant operational document passages.</li><li>Generate explanations from the retrieved content.</li><li>Return citations and source metadata.</li><li>Check relevance and abstain when retrieval evidence is insufficient.</li></ul></article>
-            <article class="maturity-open"><span class="maturity-label">STILL NEEDS VALIDATION</span><ul><li>Interpretation of complex or ambiguous policies.</li><li>Conflicting conditions, exceptions, and edge cases.</li><li>Whether answers consistently preserve every important policy constraint.</li></ul></article>
+            <article><span class="maturity-label">IMPLEMENTED IN THE DEMO</span><ul><li>Retrieve relevant operational document passages.</li><li>Generate explanations from the retrieved content.</li><li>Return citations and source metadata.</li><li>Check relevance and abstain when retrieval evidence is insufficient.</li></ul></article>
           </div>
-          <p class="product-note"><span>PRODUCT BOUNDARY</span><span>The assistant explains source guidance. The associate checks the source and remains responsible for operational decisions and actions.</span></p>
+          <div class="product-note"><span>PRODUCT BOUNDARY</span><p>The assistant explains the guidance; the associate makes the operational decision and takes action.</p></div>
         </div>
       </section>
 
@@ -95,9 +94,9 @@
       <section class="system-section" id="architecture" aria-labelledby="architecture-title">
         <div class="section-wrap system-inner">
           <div class="section-heading"><span class="section-index">05 — THE BUSINESS SOLUTION</span><span class="section-kicker">Knowledge management connected to grounded assistance</span></div>
-          <div class="two-column"><h2 id="architecture-title">Retrieve first.<br><em>Generate second.</em></h2><div class="body-copy"><p class="product-subtitle">An evidence-led architecture connecting enterprise knowledge management, intelligent retrieval and grounded AI assistance.</p><p>The business roles and flows below describe the concept. The implementation is a local, single-user demo—not a deployed HQ platform or shared enterprise service.</p><a class="text-link" href="https://github.com/roundedstar/north-star-retail-assistant/blob/main/docs/architecture.md" target="_blank" rel="noreferrer">Read the architecture notes <span aria-hidden="true">↗</span></a></div></div>
+          <div class="two-column"><h2 id="architecture-title">Retrieve first.<br><em>Generate second.</em></h2><div class="body-copy"><p class="product-subtitle">An evidence-led architecture connecting enterprise knowledge management, intelligent retrieval and grounded AI assistance.</p><p>The two journeys connect document stewardship with timely, evidence-grounded help on the store floor.</p><a class="text-link" href="https://github.com/roundedstar/north-star-retail-assistant/blob/main/docs/architecture.md" target="_blank" rel="noreferrer">Read the architecture notes <span aria-hidden="true">↗</span></a></div></div>
 
-          <div class="flow-heading"><span>FLOW A</span><h3>Knowledge owner / HQ</h3><p>Keep the guidance that associates search current and identifiable.</p></div>
+          <div class="flow-heading"><span>KNOWLEDGE MANAGEMENT JOURNEY</span><h3>Knowledge owner / HQ</h3><p>Keep the guidance that associates search current and identifiable.</p></div>
           <ol class="lifecycle-flow" aria-label="Knowledge management lifecycle">
             <li><span>01</span><strong>Upload or replace</strong><small>Markdown operating documents</small></li>
             <li><span>02</span><strong>Manage document details</strong><small>Version, effective dates, active status</small></li>
@@ -106,7 +105,7 @@
           </ol>
           <p class="flow-note">Implemented locally: upload, replacement, version metadata, and activation/deactivation. Intended HQ role; no multi-user permissions, approval workflow, or shared enterprise database.</p>
 
-          <div class="flow-heading employee-heading"><span>FLOW B</span><h3>Store associate question & answer</h3><p>Find evidence before asking AI to explain it.</p></div>
+          <div class="flow-heading employee-heading"><span>ASSOCIATE QUESTION JOURNEY</span><h3>Store associate question & answer</h3><p>Find evidence before asking AI to explain it.</p></div>
           <p class="example-question"><span>EMPLOYEE ASKS</span>“How should I handle this type of return?”</p>
           <ol class="answer-flow" aria-label="Store associate question and answer lifecycle">
             <li><span>01</span><strong>Ask a question</strong></li>
@@ -157,13 +156,13 @@
           <div class="roadmap-grid">
             <article><span>01 · PROPOSED FUTURE FEATURE</span><h3>Turn frontline questions into knowledge insights</h3><p>A HQ-facing Frequent Questions view could surface recurring topics, questions with no reliable answer, and gaps in SOPs or training. That would help knowledge owners improve guidance using patterns in employee questions.</p><small>Not implemented. Would require an intentional approach to collecting and reviewing question data.</small></article>
             <article><span>02 · CAPABILITY TO VALIDATE</span><h3>Understand the context behind each question</h3><p>Explore multi-turn conversations and contextual understanding: an associate asks about a damaged item, then adds, “What if the customer has already left?” The assistant should connect the follow-up to the situation and retrieve guidance for the evolving question.</p><small>Not implemented in the current API: the interface sends only the latest question, and retrieval has no conversation history.</small></article>
-            <article><span>03 · EVALUATION PRIORITY</span><h3>Validate answers against business policy</h3><p>Test complex policies, exceptions, ambiguous or conflicting guidance, answer faithfulness, relevance, correctness, and appropriate abstention when evidence is weak.</p><small>Key question: can AI explain operational knowledge clearly without changing its underlying business meaning?</small></article>
+            <article><span>03 · EVALUATION PRIORITY</span><h3>Validate answers against business policy</h3><p>Still to validate: interpretation of complex or ambiguous policies, conflicting conditions and edge cases, and whether answers preserve every important policy constraint. Also measure answer faithfulness, relevance, correctness, and appropriate abstention when evidence is weak.</p><small>Key question: can AI explain operational knowledge clearly without changing its underlying business meaning?</small></article>
           </div>
           <div class="reflection-quote"><span aria-hidden="true">“</span><p>Practical AI earns trust by explaining what it knows, showing its evidence, and recognising what it cannot confirm.</p></div>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer"><div class="section-wrap footer-inner"><a class="footer-mark" href="#top" aria-label="Return to top">N<span>•</span></a><div class="footer-copy"><strong>Northstar Retail Store Operations Assistant</strong><span>Independent portfolio project · fictionalised demo content · local assistant</span></div><div class="footer-links"><a href="https://github.com/roundedstar/north-star-retail-assistant" target="_blank" rel="noreferrer">Repository ↗</a><a href="https://github.com/roundedstar/north-star-retail-assistant/blob/main/README.md" target="_blank" rel="noreferrer">Project README ↗</a><a href="https://github.com/roundedstar/north-star-retail-assistant/blob/main/showcase/README.md">Showcase notes ↗</a></div><span class="footer-year">2026</span></div></footer>
+    <footer class="site-footer"><div class="section-wrap footer-inner"><a class="footer-mark" href="#top" aria-label="Return to top">N<span>•</span></a><div class="footer-copy"><strong>Northstar Retail Store Operations Assistant</strong><span>Yilin Lu · Industry-informed portfolio project · illustrative demo content</span></div><div class="footer-links"><a href="https://github.com/roundedstar/north-star-retail-assistant" target="_blank" rel="noreferrer">Repository ↗</a><a href="https://github.com/roundedstar/north-star-retail-assistant/blob/main/README.md" target="_blank" rel="noreferrer">Project README ↗</a><a href="https://github.com/roundedstar/north-star-retail-assistant/blob/main/showcase/README.md">Showcase notes ↗</a></div><span class="footer-year">2026</span></div></footer>
   </body>
 </html>

@@ -21,7 +21,7 @@ The showcase uses the supplied screenshots of the running local demo:
 - `images/associate-qa.png` shows an associate asking about damaged stock, the generated answer, and its source citations.
 - `images/knowledge-management.png` shows the document library, upload controls, version/effective-date/status metadata, indexing status, and replace/activate controls.
 
-Both screenshots show fictional demo material. The images open at full size when selected; descriptive alt text is included for assistive technology. Do not add credentials, real company documents, or personal/customer information to future captures.
+Both screenshots show illustrative policies and sample data developed for this industry-informed demo. The images open at full size when selected; descriptive alt text is included for assistive technology. Do not add credentials, real company documents, or personal/customer information to future captures.
 
 ## Deploy to GitHub Pages
 
